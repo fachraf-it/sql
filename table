@@ -1,0 +1,38 @@
+CREATE TABLE caution_card (
+  id INT AUTO_INCREMENT PRIMARY KEY
+);
+
+CREATE TABLE customer_card (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  caution_id INT NULL,
+  CONSTRAINT fk_customer_caution FOREIGN KEY (caution_id)
+    REFERENCES caution_card(id)
+);
+
+CREATE TABLE debt (
+  id INT AUTO_INCREMENT PRIMARY KEY
+);
+
+CREATE TABLE debt_infoneg (
+  id INT AUTO_INCREMENT PRIMARY KEY
+);
+
+CREATE TABLE caution_card_debt (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  caution_id INT NOT NULL,
+  debt_id INT NOT NULL,
+  CONSTRAINT fk_ccd_caution FOREIGN KEY (caution_id)
+    REFERENCES caution_card(id),
+  CONSTRAINT fk_ccd_debt FOREIGN KEY (debt_id)
+    REFERENCES debt(id)
+);
+
+CREATE TABLE caution_card_debtinfoneg (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  caution_id INT NOT NULL,
+  debt_infoneg_id INT NOT NULL,
+  CONSTRAINT fk_ccdn_caution FOREIGN KEY (caution_id)
+    REFERENCES caution_card(id),
+  CONSTRAINT fk_ccdn_debtinfoneg FOREIGN KEY (debt_infoneg_id)
+    REFERENCES debt_infoneg(id)
+);
